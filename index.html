@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario Escolar C.W.I.🥝</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <button id="toggle-sidebar">☰</button>
+
+    <nav id="sidebar">
+        <div id="sidebar-header">
+            <h3 class="brand-title">C.W.I.🥝</h3>
+        </div>
+        <ul class="list-unstyled components">
+            <li><a href="#" class="nav-link" data-target="inicio"><span>🏠</span> Inicio</a></li>
+            <li><a href="#" id="login-btn"><span>👤</span> Iniciar Sesión</a></li>
+            <li><a href="#" id="logout-btn" class="hidden"><span>🚪</span> Cerrar Sesión</a></li>
+            <li>
+                <a href="#historiaSubmenu" data-toggle="collapse" class="dropdown-toggle" aria-expanded="false"><span>📜</span> Historia</a>
+                <ul class="collapse list-unstyled" id="historiaSubmenu">
+                    <li><a href="#" class="nav-link" data-target="historia">U.E. Marcelina</a></li>
+                    <li><a href="#" class="nav-link" data-target="actividades">Actividades Escolares</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#cursosSubmenu" data-toggle="collapse" class="dropdown-toggle" aria-expanded="false"><span>📚</span> Cursos</a>
+                <ul class="collapse list-unstyled" id="cursosSubmenu">
+                    </ul>
+            </li>
+            <li id="student-menu" class="hidden"><a href="#" class="nav-link" data-target="registro-materias"><span>📋</span> Registro de Tareas</a></li>
+            <li><a href="#" class="nav-link" data-target="otros"><span>✨</span> Otros</a></li>
+            <li id="admin-menu" class="hidden">
+                <a href="#adminSubmenu" data-toggle="collapse" class="dropdown-toggle" aria-expanded="false"><span>🔐</span> Admin</a>
+                <ul class="collapse list-unstyled" id="adminSubmenu">
+                    <li><a href="#" class="nav-link" data-target="graficos"><span>📊</span> Gráficos</a></li>
+                    <li><a href="#" class="nav-link" data-target="accesos"><span>🔑</span> Accesos</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <main id="content">
+
+        <section id="inicio" class="content-section">
+            <h1>Bienvenido a C.W.I.</h1>
+            <p>Tu plataforma para una organización escolar sin esfuerzo.</p>
+            <div class="access-info">
+                <h3>Nuestra Historia: El Nacimiento de C.W.I.</h3>
+                <p><strong>C.W.I.</strong> no nació en una sala de juntas, sino a partir de una idea simple: ¿y si organizar las tareas escolares pudiera ser tan fácil como pelar una fruta? Empezamos como un pequeño proyecto con el objetivo de crear un calendario inteligente y amigable. Hoy, <strong>C.W.I.</strong> ha crecido hasta convertirse en una herramienta robusta que conecta a profesores y estudiantes, simplificando la comunicación y la gestión de tareas.</p>
+                
+                <h3>Crece con Nosotros</h3>
+                <p>Cada tarea que marcas como completada, cada evento que un profesor añade, nos ayuda a mejorar. <strong>C.W.I.</strong> es más que un calendario; es una comunidad que crece y se fortalece cada día.</p>
+                
+                <h4 style="text-align: center; margin-top: 30px;">"No le temas al mañana, porque el mañana aún no te teme a ti. Con <strong>C.W.I.</strong>, conquista cada día."</h4>
+            </div>
+        </section>
+
+        <section id="historia" class="content-section hidden">
+            <h2>📜 U.E. Técnico Humanístico "Marcelina"</h2>
+            <p>La Unidad Educativa Técnico Humanístico "Marcelina", ubicada en la zona de Villa Adela del Distrito 3 de El Alto, La Paz, es una institución comprometida con la formación integral de jóvenes. Ofrece una educación fiscal que combina el bachillerato humanístico con áreas técnicas, preparando a los estudiantes para la educación superior y los desafíos del mundo laboral.</p>
+            <p>Con un enfoque en valores y excelencia académica, la U.E. Marcelina se ha consolidado como un referente educativo en la comunidad alteña.</p>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15301.996175317785!2d-68.216345!3d-16.518602!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x915edf3c7380963d%3A0x27c9c2288a7c2132!2sUnidad%20Educativa%20Marcelina!5e0!3m2!1ses!2sbo!4v1727644837380!5m2!1ses!2sbo" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </section>
+        
+        <section id="actividades" class="content-section hidden">
+            <h2>🗓️ Calendario de Actividades Escolares</h2>
+            <p>Eventos generales de la institución. Solo administradores pueden editar este calendario.</p>
+            <div id="calendar-actividades-container" class="calendar-container"></div>
+        </section>
+
+        <div id="cursos-container">
+            </div>
+
+        <section id="registro-materias" class="content-section hidden">
+            <h2>📋 Registro de Tareas Pendientes</h2>
+            <p>Aquí puedes ver todas tus tareas asignadas y marcar las que ya completaste.</p>
+            <div class="task-registry">
+                <div class="task-column">
+                    <h3>Tareas Incompletas</h3>
+                    <ul id="incomplete-tasks"></ul>
+                </div>
+                <div class="task-column">
+                    <h3>Tareas Completas</h3>
+                    <ul id="complete-tasks"></ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="otros" class="content-section hidden">
+            <h2>✨ Otros Recursos (PDF)</h2>
+            <div id="pdf-upload-container" class="hidden">
+                <h3>Subir Nuevo Archivo</h3>
+                <input type="file" id="pdf-upload" accept=".pdf">
+                <p class="disclaimer">Nota: Debido a limitaciones del navegador, se recomienda subir archivos pequeños (menor a 5MB).</p>
+            </div>
+            <div id="pdf-viewer-container">
+                <h3>Archivos Disponibles</h3>
+                <ul id="pdf-list"></ul>
+            </div>
+        </section>
+        
+        <section id="graficos" class="content-section hidden">
+            <h2>📊 Gráficos y Estadísticas</h2>
+            <div class="stats-container">
+                <div class="chart-wrapper">
+                    <h3>Tareas Publicadas por Curso</h3>
+                    <div id="teacher-stats-chart" class="chart"></div>
+                </div>
+                <div class="chart-wrapper">
+                    <h3>Progreso de Tareas por Curso</h3>
+                    <div id="student-course-stats-chart" class="chart"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="accesos" class="content-section hidden">
+            <h2>🔑 Gestión de Accesos (Admin)</h2>
+            <div class="access-info">
+                <h4>Profesores</h4><p>Contraseña: <code>maestros</code></p>
+            </div>
+            <div class="access-info">
+                <h4>Estudiantes</h4><p>Contraseña: <code>alumnos</code></p>
+            </div>
+             <div class="access-info">
+                <h4>Admin</h4><p>Contraseña: <code>admin</code></p>
+            </div>
+        </section>
+    </main>
+
+    <div id="login-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-button">×</span>
+            <h2>Iniciar Sesión</h2>
+            <form id="login-form">
+                <select id="role"><option value="student">Estudiante</option><option value="teacher">Profesor</option><option value="admin">Admin</option></select>
+                <input type="password" id="password" placeholder="Contraseña" required>
+                <button type="submit">Acceder</button>
+            </form>
+        </div>
+    </div>
+    
+    <div id="event-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-button">×</span>
+            <h2 id="event-modal-title">Añadir Tarea</h2>
+            <form id="event-form">
+                <div id="subject-field-wrapper">
+                    <input type="text" id="event-subject" placeholder="Materia (Ej: Matemática)" required>
+                </div>
+                <textarea id="event-task" placeholder="Descripción de la tarea o actividad" required></textarea>
+                <button type="submit">Guardar</button>
+                <button type="button" id="delete-event-btn" class="delete-btn hidden">Eliminar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

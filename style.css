@@ -1,0 +1,180 @@
+/* --- Variables de Color y Estilos Generales --- */
+:root {
+    --color-primario: #6F4E37; /* Café */
+    --color-secundario: #F5F5DC; /* Beige (Veis) */
+    --color-fondo: #fdfaf2;
+    --color-texto: #3d2c1c;
+    --color-blanco: #FFFFFF;
+    --color-acento: #A0522D;
+
+    /* Colores de Materias */
+    --color-sociales: #3498db; /* Azul */
+    --color-lenguaje: #9b59b6; /* Morado */
+    --color-biologia: #27ae60; /* Verde Oscuro */
+    --color-matematica: #e74c3c; /* Rojo */
+    --color-musica: #f1c40f; /* Amarillo */
+    --color-ingles: #85c1e9; /* Celeste */
+    --color-fisica: #95a5a6; /* Gris */
+    --color-filosofia: #e67e22; /* Naranja */
+    --color-ed-fisica: #ffffff; /* Blanco */
+    --color-religion: #e91e63; /* Rosado */
+    --color-artes: #9b59b6; /* Morado (igual a Lenguaje) */
+    --color-quimica: #82e0aa; /* Verde Claro */
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    margin: 0;
+    display: flex;
+}
+
+h1, h2, h3 { color: var(--color-primario); }
+.hidden { display: none !important; }
+
+/* --- Botón de Menú Fijo --- */
+#toggle-sidebar {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 1001;
+    background: var(--color-primario);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+}
+
+/* --- Barra de Navegación Lateral --- */
+#sidebar {
+    width: 250px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    background: var(--color-primario);
+    color: var(--color-blanco);
+    transition: all 0.3s;
+    z-index: 1000;
+    overflow-y: auto;
+}
+#sidebar.collapsed { left: -250px; }
+#sidebar-header { padding: 15px 20px; background: var(--color-acento); text-align: center; }
+.brand-title { font-size: 2.2em; font-weight: bold; color: var(--color-blanco); margin: 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+#sidebar ul.components { padding-bottom: 60px; }
+#sidebar ul li a { padding: 15px 20px; font-size: 1.1em; display: block; color: var(--color-secundario); text-decoration: none; border-bottom: 1px solid var(--color-acento); transition: background 0.2s; position: relative; }
+#sidebar ul li a:hover { background: var(--color-acento); color: var(--color-blanco); }
+#sidebar ul li a span { margin-right: 15px; }
+.dropdown-toggle::after { content: '▼'; font-size: 0.7em; position: absolute; right: 15px; top: 50%; transform: translateY(-50%); transition: transform 0.3s; }
+.dropdown-toggle[aria-expanded="true"]::after { transform: translateY(-50%) rotate(180deg); }
+ul.collapse { display: none; }
+ul.collapse.show { display: block; }
+
+/* --- Contenido Principal --- */
+#content {
+    width: 100%;
+    padding: 25px;
+    padding-left: 65px;
+    transition: margin-left 0.3s;
+    margin-left: 250px;
+}
+#content.expanded { margin-left: 0; }
+.content-section { display: none; }
+.content-section.active { display: block; }
+.access-info { border: 1px solid var(--color-primario); background-color: var(--color-secundario); padding: 15px; margin-top: 15px; border-radius: 8px; }
+.access-info code { background-color: var(--color-acento); color: white; padding: 3px 6px; border-radius: 4px; }
+.map-container { margin-top: 20px; border: 3px solid var(--color-secundario); overflow: hidden; position: relative; padding-top: 56.25%; /* 16:9 Aspect Ratio */ }
+.map-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+
+/* --- Estadísticas y Gráficos (Admin) --- */
+.stats-container { display: flex; flex-wrap: wrap; gap: 20px; }
+.chart-wrapper { flex: 1; min-width: 300px; background: var(--color-secundario); padding: 20px; border-radius: 8px; }
+.chart { margin-top: 20px; }
+#teacher-stats-chart { display: flex; justify-content: space-around; align-items: flex-end; height: 250px; border-left: 2px solid var(--color-acento); border-bottom: 2px solid var(--color-acento); padding: 0 5px; }
+.bar { flex: 1; margin: 0 2px; background-color: var(--color-primario); text-align: center; color: white; position: relative; }
+.bar-label { position: absolute; bottom: -25px; width: 100%; left: 0; font-size: 0.8em; color: var(--color-texto); }
+.bar-value { padding-bottom: 5px; font-weight: bold; }
+#student-course-stats-chart { padding: 10px; max-height: 400px; overflow-y: auto; }
+.course-stat-item { margin-bottom: 15px; }
+.progress-bar-container { width: 100%; background-color: #e0e0e0; border-radius: 8px; overflow: hidden; margin-bottom: 5px; }
+.progress-bar { height: 25px; line-height: 25px; color: white; text-align: center; font-weight: bold; transition: width 0.5s ease-in-out; }
+.progress-bar-complete { background-color: var(--color-biologia); }
+.progress-label { font-weight: bold; margin-bottom: 5px; font-size: 0.9em; }
+.stat-details { font-size: 0.8em; color: #555; }
+
+/* --- Calendario --- */
+.calendar-container { margin-top: 20px; background-color: var(--color-secundario); padding: 20px; border-radius: 8px; border: 1px solid #e0d9c3; }
+.calendar-header { display: flex; justify-content: space-between; align-items: center; padding: 10px; }
+.calendar-header button { background: var(--color-primario); color: white; border: none; padding: 8px 15px; cursor: pointer; border-radius: 5px; font-size: 1.2rem; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.calendar-day, .calendar-day-name { padding: 10px; border: 1px solid #e0d9c3; min-height: 120px; position: relative; background-color: var(--color-fondo); display: flex; flex-direction: column; }
+.calendar-day-name { font-weight: bold; background-color: #e9e2c9; min-height: auto; text-align: center; display: block; }
+.day-number { position: absolute; top: 5px; right: 5px; font-size: 0.8em; color: #999; }
+.day-events { flex-grow: 1; overflow-y: auto; margin-top: 25px; }
+.calendar-day.can-edit:hover { background-color: #e8f4ff; }
+.add-task-btn { align-self: center; background: none; border: none; font-size: 1.5em; cursor: pointer; color: var(--color-primario); opacity: 0.5; }
+.calendar-day.can-edit:hover .add-task-btn { opacity: 1; }
+.event { font-size: 0.75em; padding: 4px; color: white; border-radius: 4px; margin-bottom: 4px; line-height: 1.2; word-wrap: break-word; cursor: default; }
+.event.can-edit { cursor: pointer; }
+.event strong { display: block; font-size: 0.9em; border-bottom: 1px solid rgba(255,255,255,0.3); margin-bottom: 3px; padding-bottom: 2px;}
+
+/* Clases de materias */
+.event-sociales { background-color: var(--color-sociales); }
+.event-lenguaje { background-color: var(--color-lenguaje); }
+.event-biologia { background-color: var(--color-biologia); }
+.event-matematica { background-color: var(--color-matematica); }
+.event-musica { background-color: var(--color-musica); color: var(--color-texto); }
+.event-ingles { background-color: var(--color-ingles); color: var(--color-texto); }
+.event-fisica { background-color: var(--color-fisica); }
+.event-filosofia { background-color: var(--color-filosofia); }
+.event-ed-fisica { background-color: var(--color-ed-fisica); color: var(--color-texto); border: 1px solid #ccc; }
+.event-religion { background-color: var(--color-religion); }
+.event-artes { background-color: var(--color-artes); }
+.event-quimica { background-color: var(--color-quimica); color: var(--color-texto); }
+.event-default { background-color: #777; }
+
+/* --- Sección Otros (PDFs) --- */
+#pdf-upload-container { background: var(--color-secundario); padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+#pdf-upload { display: block; margin-top: 10px; }
+.disclaimer { font-size: 0.8em; color: #777; margin-top: 10px; }
+#pdf-list { list-style: none; padding: 0; }
+#pdf-list li { background: var(--color-blanco); margin-bottom: 10px; padding: 15px; border-radius: 5px; border-left: 5px solid var(--color-acento); }
+#pdf-list a { text-decoration: none; color: var(--color-primario); font-weight: bold; }
+
+/* --- Modales --- */
+.modal { position: fixed; z-index: 1002; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: center; }
+.modal-content { background-color: var(--color-fondo); padding: 25px; border-radius: 10px; width: 90%; max-width: 450px; position: relative; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+.close-button { color: #aaa; position: absolute; top: 10px; right: 20px; font-size: 28px; font-weight: bold; cursor: pointer; }
+#login-form, #event-form { display: flex; flex-direction: column; }
+#login-form select, #login-form input, #login-form button, #event-form input, #event-form textarea, #event-form button { margin-top: 15px; padding: 12px; font-size: 1em; border: 1px solid #ccc; border-radius: 5px; }
+#event-form textarea { resize: vertical; min-height: 80px; }
+#login-form button, #event-form button { background-color: var(--color-primario); color: white; border: none; cursor: pointer; }
+.delete-btn { background-color: var(--color-matematica) !important; }
+
+/* --- Registro de Tareas del Estudiante --- */
+.task-registry { display: flex; gap: 20px; }
+.task-column { flex: 1; background: var(--color-secundario); padding: 15px; border-radius: 8px; }
+.task-column ul { list-style: none; padding: 0; }
+.task-item { background: white; margin-bottom: 10px; padding: 10px; border-radius: 5px; border-left: 5px solid; display: flex; align-items: center; }
+.task-item label { flex-grow: 1; cursor: pointer; }
+.task-item.completed label { text-decoration: line-through; color: #888; }
+
+/* Clases de materias para la lista */
+.task-item-sociales { border-color: var(--color-sociales); }
+.task-item-lenguaje { border-color: var(--color-lenguaje); }
+.task-item-biologia { border-color: var(--color-biologia); }
+.task-item-matematica { border-color: var(--color-matematica); }
+.task-item-musica { border-color: var(--color-musica); }
+.task-item-ingles { border-color: var(--color-ingles); }
+.task-item-fisica { border-color: var(--color-fisica); }
+.task-item-filosofia { border-color: var(--color-filosofia); }
+.task-item-ed-fisica { border-color: #ccc; }
+.task-item-religion { border-color: var(--color-religion); }
+.task-item-artes { border-color: var(--color-artes); }
+.task-item-quimica { border-color: var(--color-quimica); }
+.task-item-default { border-color: #777; }
